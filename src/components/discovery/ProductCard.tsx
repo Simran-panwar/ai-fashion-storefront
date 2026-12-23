@@ -25,8 +25,6 @@ export function ProductCard({
   onToggleSaved?: (id: string) => void;
 }) {
   const [showReason, setShowReason] = useState(false);
-  const [hoverReady, setHoverReady] = useState(false);
-  const [hoverFailed, setHoverFailed] = useState(false);
   return (
     <article className="group">
       <div className="relative">
@@ -39,18 +37,7 @@ export function ProductCard({
             priority={priority}
             placeholder="blur"
             blurDataURL={product.images.blurDataURL}
-            className={`object-cover transition-opacity duration-500 ${hoverReady && !hoverFailed ? "group-hover:opacity-0" : ""}`}
-          />
-          <Image
-            src={sizedUnsplashUrl(product.images.hover)}
-            alt=""
-            fill
-            sizes="(max-width: 768px) 50vw, 25vw"
-            placeholder="blur"
-            blurDataURL={product.images.blurDataURL}
-            onLoad={() => setHoverReady(true)}
-            onError={() => setHoverFailed(true)}
-            className={`object-cover transition-opacity duration-500 ${hoverReady && !hoverFailed ? "opacity-0 group-hover:opacity-100" : "hidden"}`}
+            className="object-cover"
           />
         </Link>
         <button

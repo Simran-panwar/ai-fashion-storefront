@@ -42,7 +42,13 @@ export function ProductGrid({
     return () => observer.disconnect();
   }, [fetchNextPage, hasNextPage, isFetchingNextPage]);
 
-  const products = data?.pages.flatMap((page) => page.items) ?? (query ? [] : initialItems);
+  const allProducts = data?.pages.flatMap((page) => page.items) ?? (query ? [] : initialItems);
+  const seenImages = new Set<string>();
+  const products = allProducts.filter((product) => {
+    if (seenImages.has(product.images.primary)) return false;
+    seenImages.add(product.images.primary);
+    return true;
+  });
   const complements = selected
     ? selected.aiSignals.complementaryIds
         .map((id) => catalog.find((item) => item.id === id))
