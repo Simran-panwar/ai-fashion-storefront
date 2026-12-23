@@ -5,6 +5,11 @@ import Image from "next/image";
 import { Heart } from "lucide-react";
 import type { Product } from "@/types/product";
 
+function sizedUnsplashUrl(url: string, width = 900) {
+  const separator = url.includes("?") ? "&" : "?";
+  return `${url}${separator}auto=format&fit=crop&w=${width}&q=80`;
+}
+
 export function ProductCard({
   product,
   priority = false,
@@ -27,7 +32,7 @@ export function ProductCard({
     <article className="group">
       <div className="relative aspect-[3/4] overflow-hidden bg-stone-100">
         <Image
-          src={product.images.primary}
+          src={sizedUnsplashUrl(product.images.primary)}
           alt={product.title}
           fill
           sizes="(max-width: 768px) 50vw, 25vw"
@@ -37,7 +42,7 @@ export function ProductCard({
           className={`object-cover transition-opacity duration-500 ${hoverReady && !hoverFailed ? "group-hover:opacity-0" : ""}`}
         />
         <Image
-          src={product.images.hover}
+          src={sizedUnsplashUrl(product.images.hover)}
           alt=""
           fill
           sizes="(max-width: 768px) 50vw, 25vw"
