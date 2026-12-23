@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import type { Product } from "@/types/product";
 import { useInfiniteProducts } from "@/hooks/useInfiniteProducts";
 import { catalog } from "@/data/catalog";
-import { useBagStore } from "@/hooks/useBag";
 import { useWishlist, useWishlistStore } from "@/hooks/useWishlist";
 import { CompleteLookDrawer } from "@/components/drawers/CompleteLookDrawer";
 import { ProductCard } from "./ProductCard";
@@ -24,7 +23,6 @@ export function ProductGrid({
   const sentinelRef = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState<Product | null>(null);
   const [toast, setToast] = useState<{ message: string; undo: () => void } | null>(null);
-  const addToBag = useBagStore((state) => state.add);
   const { ids, toggle } = useWishlist((message, undo) => {
     setToast({ message, undo });
   });
@@ -63,10 +61,6 @@ export function ProductGrid({
             onCompleteLook={setSelected}
             saved={ids.includes(product.id)}
             onToggleSaved={toggle}
-            onAddToCart={(item, size) => {
-              addToBag(item, size);
-              setToast({ message: `${item.title} (${size}) added to bag`, undo: () => {} });
-            }}
           />
         ))}
         {isFetchingNextPage && Array.from({ length: 4 }, (_, index) => <ProductSkeleton key={index} />)}

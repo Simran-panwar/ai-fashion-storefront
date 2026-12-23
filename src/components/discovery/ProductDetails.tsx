@@ -1,0 +1,117 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { Heart, ShoppingBag } from "lucide-react";
+import type { Product } from "@/types/product";
+import { useBagStore } from "@/hooks/useBag";
+import { useWishlist } from "@/hooks/useWishlist";
+import { BagDrawer } from "@/components/drawers/BagDrawer";
+
+function sizedUrl(url: string, width = 1200) {
+  const separator = url.includes("?") ? "&" : "?";
+  return `${url}${separator}auto=format&fit=crop&w=${width}&q=85`;
+}
+
+export function ProductDetails({ product }: { product: Product }) {
+  const [selectedSize, setSelectedSize] = useState("");
+  const [selectedColor, setSelectedColor] = useState(product.colors[0]);
+  const [activeImage, setActiveImage] = useState(product.images.primary);
+  const { ids, toggle } = useWishlist();
+  const saved = ids.includes(product.id);
+  const addToBag = useBagStore((state) => state.add);
+  const setBagOpen = useBagStore((state) => state.setOpen);
+  const bagCount = useBagStore((state) => state.items.reduce((sum, item) => sum + item.quantity, 0));
+
+  const sizes =
+    product.category === "footwear"
+      ? ["UK 6", "UK 7", "UK 8", "UK 9"]
+      : product.category === "accessories"
+        ? ["One Size"]
+        : ["XS", "S", "M", "L", "XL"];
+
+  function addItem() {
+    if (!selectedSize) return;
+    addToBag(product, selectedSize);
+  }
+
+  return (
+    <main className="mx-auto max-w-[1440px] px-4 pb-20 md:px-8">
+      <header className="flex h-20 items-center justify-between border-b border-stone-200">
+        <Link href="/" className="text-lg font-semibold tracking-[0.24em]">VELA</Link>
+        <button type="button" onClick={() => setBagOpen(true)} className="relative grid size-10 place-items-center" aria-label={`Open bag with ${bagCount} items`}>
+          <ShoppingBag size={21} />
+          {bagCount > 0 && <span className="absolute right-0 top-0 grid size-5 place-items-center rounded-full bg-[#ff3f6c] text-[10px] font-bold text-white">{bagCount}</span>}
+        </button>
+      </header>
+
+      <div className="grid gap-10 pt-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(360px,.65fr)]">
+        <section className="grid grid-cols-2 gap-3">
+          {[activeImage, product.images.hover, product.images.primary].filter((url, index, urls) => urls.indexOf(url) === index).map((url) => (
+            <button type="button" key={url} onClick={() => setActiveImage(url)} className="relative aspect-[3/4] overflow-hidden bg-stone-100">
+              <Image src={sizedUrl(url)} alt={product.title} fill sizes="(max-width: 1024px) 50vw, 40vw" unoptimized className="object-cover" />
+            </button>
+          ))}
+        </section>
+
+        <section className="lg:sticky lg:top-8 lg:self-start">
+          <p className="text-sm font-semibold uppercase tracking-[0.12em] text-stone-500">{product.brand}</p>
+          <h1 className="mt-2 text-2xl font-medium">{product.title}</h1>
+          <p className="mt-1 text-sm text-stone-500">{product.aiSignals.vibeSummary}</p>
+          <p className="mt-5 text-xl font-semibold">₹{product.price.toLocaleString("en-IN")} <span className="text-xs font-normal text-green-700">inclusive of all taxes</span></p>
+
+          <div className="mt-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em]">More colour</p>
+            <div className="mt-3 flex gap-3">
+              {product.colors.map((color) => (
+                <button
+                  type="button"
+                  key={color}
+                  aria-label={`Select colour ${color}`}
+                  aria-pressed={selectedColor === color}
+                  onClick={() => setSelectedColor(color)}
+                  className={`grid size-12 place-items-center rounded-full border-2 bg-white ${selectedColor === color ? "border-stone-950" : "border-stone-200"}`}
+                >
+                  <span className="size-9 rounded-full border" style={{ backgroundColor: color }} />
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em]">Select size</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {sizes.map((size) => (
+                <button type="button" key={size} aria-pressed={selectedSize === size} onClick={() => setSelectedSize(size)} className={`h-11 min-w-12 rounded-full border px-3 text-sm ${selectedSize === size ? "border-[#ff3f6c] bg-pink-50 text-[#ff3f6c]" : "border-stone-300"}`}>
+                  {size}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-7 grid grid-cols-[1fr_56px] gap-3">
+            <button type="button" disabled={!selectedSize} onClick={addItem} className="h-12 rounded-sm bg-[#ff3f6c] text-sm font-bold text-white disabled:bg-stone-300">
+              {selectedSize ? "ADD TO BAG" : "SELECT SIZE"}
+            </button>
+            <button type="button" aria-label={saved ? "Remove from wishlist" : "Add to wishlist"} aria-pressed={saved} onClick={() => toggle(product.id)} className={`grid size-12 place-items-center rounded-sm border ${saved ? "border-[#ff3f6c] text-[#ff3f6c]" : "border-stone-300"}`}>
+              <Heart size={20} fill={saved ? "currentColor" : "none"} />
+            </button>
+          </div>
+
+          <div className="mt-10 border-t border-stone-200 pt-6">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.14em]">Product Details</h2>
+            <p className="mt-3 text-sm leading-6 text-stone-600">Designed for {product.aiSignals.occasion.slice(0, 3).join(", ") || "everyday wear"} with a {product.aiSignals.fitType.toLowerCase()} fit. {product.tags.join(", ") }.</p>
+            <dl className="mt-5 grid grid-cols-2 gap-x-5 gap-y-3 text-sm">
+              <dt className="text-stone-500">Category</dt><dd className="capitalize">{product.category}</dd>
+              <dt className="text-stone-500">Fit</dt><dd>{product.aiSignals.fitType}</dd>
+              <dt className="text-stone-500">Season</dt><dd>{product.aiSignals.season.join(", ")}</dd>
+              <dt className="text-stone-500">Warranty</dt><dd>3 months manufacturing warranty</dd>
+            </dl>
+          </div>
+        </section>
+      </div>
+      <BagDrawer />
+    </main>
+  );
+}
