@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
-import { Heart, ShoppingBag } from "lucide-react";
+import { Heart } from "lucide-react";
 import type { Product } from "@/types/product";
 import { useBagStore } from "@/hooks/useBag";
 import { useWishlist } from "@/hooks/useWishlist";
 import { BagDrawer } from "@/components/drawers/BagDrawer";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
 
 function sizedUrl(url: string, width = 1200) {
   const separator = url.includes("?") ? "&" : "?";
@@ -21,8 +22,6 @@ export function ProductDetails({ product }: { product: Product }) {
   const { ids, toggle } = useWishlist();
   const saved = ids.includes(product.id);
   const addToBag = useBagStore((state) => state.add);
-  const setBagOpen = useBagStore((state) => state.setOpen);
-  const bagCount = useBagStore((state) => state.items.reduce((sum, item) => sum + item.quantity, 0));
 
   const sizes =
     product.category === "footwear"
@@ -37,14 +36,9 @@ export function ProductDetails({ product }: { product: Product }) {
   }
 
   return (
-    <main className="mx-auto max-w-[1440px] px-4 pb-20 md:px-8">
-      <header className="flex h-20 items-center justify-between border-b border-stone-200">
-        <Link href="/" className="text-lg font-semibold tracking-[0.24em]">VELA</Link>
-        <button type="button" onClick={() => setBagOpen(true)} className="relative grid size-10 place-items-center" aria-label={`Open bag with ${bagCount} items`}>
-          <ShoppingBag size={21} />
-          {bagCount > 0 && <span className="absolute right-0 top-0 grid size-5 place-items-center rounded-full bg-[#ff3f6c] text-[10px] font-bold text-white">{bagCount}</span>}
-        </button>
-      </header>
+    <>
+      <Header />
+      <main className="mx-auto max-w-[1440px] px-4 pb-20 md:px-8">
 
       <div className="grid gap-10 pt-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(360px,.65fr)]">
         <section className="grid grid-cols-2 gap-3">
@@ -59,7 +53,12 @@ export function ProductDetails({ product }: { product: Product }) {
           <p className="text-sm font-semibold uppercase tracking-[0.12em] text-stone-500">{product.brand}</p>
           <h1 className="mt-2 text-2xl font-medium">{product.title}</h1>
           <p className="mt-1 text-sm text-stone-500">{product.aiSignals.vibeSummary}</p>
-          <p className="mt-5 text-xl font-semibold">₹{product.price.toLocaleString("en-IN")} <span className="text-xs font-normal text-green-700">inclusive of all taxes</span></p>
+          <p className="mt-5 text-xl font-semibold">
+            ₹{product.price.toLocaleString("en-IN")}{" "}
+            <span className="ml-2 text-sm font-normal text-stone-400 line-through">₹{Math.round(product.price * 1.25).toLocaleString("en-IN")}</span>{" "}
+            <span className="text-sm font-semibold text-orange-600">(20% OFF)</span>
+          </p>
+          <p className="mt-1 text-xs text-green-700">inclusive of all taxes</p>
 
           <div className="mt-8">
             <p className="text-xs font-semibold uppercase tracking-[0.16em]">More colour</p>
@@ -70,7 +69,10 @@ export function ProductDetails({ product }: { product: Product }) {
                   key={color}
                   aria-label={`Select colour ${color}`}
                   aria-pressed={selectedColor === color}
-                  onClick={() => setSelectedColor(color)}
+                  onClick={() => {
+                    setSelectedColor(color);
+                    setActiveImage(product.colors.indexOf(color) % 2 === 0 ? product.images.primary : product.images.hover);
+                  }}
                   className={`grid size-12 place-items-center rounded-full border-2 bg-white ${selectedColor === color ? "border-stone-950" : "border-stone-200"}`}
                 >
                   <span className="size-9 rounded-full border" style={{ backgroundColor: color }} />
@@ -106,12 +108,15 @@ export function ProductDetails({ product }: { product: Product }) {
               <dt className="text-stone-500">Category</dt><dd className="capitalize">{product.category}</dd>
               <dt className="text-stone-500">Fit</dt><dd>{product.aiSignals.fitType}</dd>
               <dt className="text-stone-500">Season</dt><dd>{product.aiSignals.season.join(", ")}</dd>
+              <dt className="text-stone-500">Fabric</dt><dd>{product.tags.find((tag) => ["linen", "cotton", "silk", "knit", "cashmere", "leather", "satin", "denim", "canvas", "nylon"].includes(tag)) ?? "Premium blended fabric"}</dd>
               <dt className="text-stone-500">Warranty</dt><dd>3 months manufacturing warranty</dd>
             </dl>
           </div>
         </section>
       </div>
       <BagDrawer />
-    </main>
+      </main>
+      <Footer />
+    </>
   );
 }
