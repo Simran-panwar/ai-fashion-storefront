@@ -23,6 +23,7 @@ export function ProductGrid({
   const sentinelRef = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState<Product | null>(null);
   const [toast, setToast] = useState<{ message: string; undo: () => void } | null>(null);
+  const [bagCount, setBagCount] = useState(0);
   const { ids, toggle } = useWishlist((message, undo) => {
     setToast({ message, undo });
   });
@@ -61,11 +62,16 @@ export function ProductGrid({
             onCompleteLook={setSelected}
             saved={ids.includes(product.id)}
             onToggleSaved={toggle}
+            onAddToCart={(item) => {
+              setBagCount((count) => count + 1);
+              setToast({ message: `${item.title} added to bag`, undo: () => setBagCount((count) => Math.max(0, count - 1)) });
+            }}
           />
         ))}
         {isFetchingNextPage && Array.from({ length: 4 }, (_, index) => <ProductSkeleton key={index} />)}
       </div>
       <div ref={sentinelRef} className="h-px" aria-hidden="true" />
+      {bagCount > 0 && <span className="fixed bottom-5 right-5 z-50 rounded-full bg-stone-950 px-4 py-2 text-sm text-white">Bag ({bagCount})</span>}
       <CompleteLookDrawer
         open={Boolean(selected)}
         onClose={() => setSelected(null)}

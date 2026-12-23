@@ -11,14 +11,18 @@ export function ProductCard({
   onCompleteLook,
   saved = false,
   onToggleSaved,
+  onAddToCart,
 }: {
   product: Product;
   priority?: boolean;
   onCompleteLook?: (product: Product) => void;
   saved?: boolean;
   onToggleSaved?: (id: string) => void;
+  onAddToCart?: (product: Product) => void;
 }) {
   const [showReason, setShowReason] = useState(false);
+  const [hoverReady, setHoverReady] = useState(false);
+  const [hoverFailed, setHoverFailed] = useState(false);
   return (
     <article className="group">
       <div className="relative aspect-[3/4] overflow-hidden bg-stone-100">
@@ -30,7 +34,7 @@ export function ProductCard({
           priority={priority}
           placeholder="blur"
           blurDataURL={product.images.blurDataURL}
-          className="object-cover transition-opacity duration-500 group-hover:opacity-0"
+          className={`object-cover transition-opacity duration-500 ${hoverReady && !hoverFailed ? "group-hover:opacity-0" : ""}`}
         />
         <Image
           src={product.images.hover}
@@ -39,7 +43,9 @@ export function ProductCard({
           sizes="(max-width: 768px) 50vw, 25vw"
           placeholder="blur"
           blurDataURL={product.images.blurDataURL}
-          className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+          onLoad={() => setHoverReady(true)}
+          onError={() => setHoverFailed(true)}
+          className={`object-cover transition-opacity duration-500 ${hoverReady && !hoverFailed ? "opacity-0 group-hover:opacity-100" : "hidden"}`}
         />
         <button
           type="button"
@@ -77,13 +83,14 @@ export function ProductCard({
         ))}
       </div>
       {onCompleteLook && (
-        <button
-          type="button"
-          onClick={() => onCompleteLook(product)}
-          className="mt-4 text-xs uppercase tracking-[0.16em] underline underline-offset-4"
-        >
-          Complete the Look
-        </button>
+        <div className="mt-4 flex items-center gap-4">
+          <button type="button" onClick={() => onCompleteLook(product)} className="text-xs uppercase tracking-[0.16em] underline underline-offset-4">
+            Complete the Look
+          </button>
+          <button type="button" onClick={() => onAddToCart?.(product)} className="rounded-full bg-stone-950 px-4 py-2 text-xs text-white">
+            Add to bag
+          </button>
+        </div>
       )}
     </article>
   );
