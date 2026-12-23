@@ -8,8 +8,6 @@ import { Footer } from "@/components/layout/Footer";
 import Link from "next/link";
 import Image from "next/image";
 import { catalog } from "@/data/catalog";
-import { FilterBar } from "./FilterBar";
-import { VibeSearchBar } from "./VibeSearchBar";
 import { ProductGrid } from "./ProductGrid";
 
 export function DiscoveryExperience({ initialItems }: { initialItems: Product[] }) {
@@ -64,13 +62,15 @@ export function DiscoveryExperience({ initialItems }: { initialItems: Product[] 
         </>
       )}
       {isExploring && (
-      <section className="py-10 md:py-14">
-        <p className="text-xs font-medium uppercase tracking-[0.22em] text-stone-500">AI-native edit</p>
-        <h1 className="mt-3 mb-8 max-w-xl text-4xl font-medium tracking-tight md:text-6xl">Find your kind of feeling.</h1>
-        <VibeSearchBar />
-        <div className="mt-6"><FilterBar /></div>
-        <div className="pt-8"><ProductGrid initialItems={initialItems} query={state.q} category={state.cat} maxPrice={state.max} /></div>
-      </section>
+        <section className="py-10 md:py-14">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stone-500">
+            {state.cat || state.q || "All products"}
+          </p>
+          <h1 className="mt-3 mb-8 text-4xl font-medium capitalize md:text-5xl">
+            {state.cat ? `${state.cat} collection` : "Explore"}
+          </h1>
+          <ProductGrid initialItems={initialItems} query={state.q} category={state.cat} maxPrice={state.max} />
+        </section>
       )}
       <BagDrawer />
       </main>
