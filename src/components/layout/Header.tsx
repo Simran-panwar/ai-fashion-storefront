@@ -2,11 +2,16 @@
 
 import Link from "next/link";
 import { Heart, Search, ShoppingBag, User } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useBagStore } from "@/hooks/useBag";
 
 export function Header() {
-  const count = useBagStore((state) => state.items.reduce((sum, item) => sum + item.quantity, 0));
+  const [mounted, setMounted] = useState(false);
+  const storedCount = useBagStore((state) => state.items.reduce((sum, item) => sum + item.quantity, 0));
+  const count = mounted ? storedCount : 0;
   const setBagOpen = useBagStore((state) => state.setOpen);
+
+  useEffect(() => setMounted(true), []);
 
   return (
     <header className="sticky top-0 z-30 border-b border-stone-200 bg-white/95 backdrop-blur">

@@ -47,6 +47,12 @@ export const useBagStore = create<BagState>()(
                 ),
         })),
     }),
-    { name: "vela-bag" },
+    {
+      name: "vela-bag",
+      partialize: (state) => ({ items: state.items }),
+      onRehydrateStorage: () => (state) => {
+        if (state) state.open = false;
+      },
+    },
   ),
 );

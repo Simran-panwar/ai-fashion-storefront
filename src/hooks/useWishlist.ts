@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { useMutation } from "@tanstack/react-query";
@@ -20,7 +20,7 @@ export const useWishlistStore = create<WishlistState>()(
       remove: (id) => set((state) => ({ ids: state.ids.filter((savedId) => savedId !== id) })),
       restore: (ids) => set({ ids }),
     }),
-    { name: "vela-wishlist" },
+    { name: "vela-wishlist", partialize: (state) => ({ ids: state.ids }) },
   ),
 );
 
@@ -35,7 +35,9 @@ async function saveWishlist(ids: string[]) {
 }
 
 export function useWishlist(onToast?: (message: string, undo: () => void) => void) {
-  const ids = useWishlistStore((state) => state.ids);
+  const [mounted, setMounted] = useState(false);
+  const storedIds = useWishlistStore((state) => state.ids);
+  const ids = mounted ? storedIds : [];
   const add = useWishlistStore((state) => state.add);
   const remove = useWishlistStore((state) => state.remove);
   const snapshotRef = useRef<string[]>(ids);
@@ -46,8 +48,12 @@ export function useWishlist(onToast?: (message: string, undo: () => void) => voi
   });
 
   useEffect(() => {
-    mutation.mutate(ids);
-  }, [ids]); // eslint-disable-line react-hooks/exhaustive-deps
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (mounted) mutation.mutate(ids);
+  }, [ids, mounted]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function toggle(id: string) {
     const wasSaved = ids.includes(id);
