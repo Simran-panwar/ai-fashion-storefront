@@ -36,20 +36,21 @@ export function BagDrawer() {
         ) : (
           <>
             <div className="mt-8 space-y-5">
-              {items.map(({ product, quantity }) => (
-                <article key={product.id} className="flex gap-4 border-b border-stone-200 pb-5">
+              {items.map(({ product, quantity, size }) => (
+                <article key={`${product.id}-${size}`} className="flex gap-4 border-b border-stone-200 pb-5">
                   <div className="relative h-28 w-20 shrink-0 bg-stone-100">
                     <Image src={sizedUnsplashUrl(product.images.primary)} alt={product.title} fill sizes="80px" unoptimized className="object-cover" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-medium">{product.title}</p>
                     <p className="mt-1 text-xs text-stone-500">{product.brand}</p>
+                    <p className="mt-1 text-xs text-stone-500">Size: {size}</p>
                     <p className="mt-2 text-sm">₹{product.price.toLocaleString("en-IN")}</p>
                     <div className="mt-3 flex items-center gap-3">
-                      <button aria-label={`Decrease ${product.title} quantity`} onClick={() => changeQuantity(product.id, quantity - 1)} className="grid size-7 place-items-center border"><Minus size={13} /></button>
+                      <button aria-label={`Decrease ${product.title} quantity`} onClick={() => changeQuantity(product.id, size, quantity - 1)} className="grid size-7 place-items-center border"><Minus size={13} /></button>
                       <span className="text-sm">{quantity}</span>
-                      <button aria-label={`Increase ${product.title} quantity`} onClick={() => changeQuantity(product.id, quantity + 1)} className="grid size-7 place-items-center border"><Plus size={13} /></button>
-                      <button onClick={() => remove(product.id)} className="ml-auto text-xs underline">Remove</button>
+                      <button aria-label={`Increase ${product.title} quantity`} onClick={() => changeQuantity(product.id, size, quantity + 1)} className="grid size-7 place-items-center border"><Plus size={13} /></button>
+                      <button onClick={() => remove(product.id, size)} className="ml-auto text-xs underline">Remove</button>
                     </div>
                   </div>
                 </article>

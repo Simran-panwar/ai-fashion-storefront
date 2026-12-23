@@ -7,15 +7,16 @@ import type { Product } from "@/types/product";
 interface BagItem {
   product: Product;
   quantity: number;
+  size: string;
 }
 
 interface BagState {
   items: BagItem[];
   open: boolean;
   setOpen: (open: boolean) => void;
-  add: (product: Product) => void;
-  remove: (id: string) => void;
-  changeQuantity: (id: string, quantity: number) => void;
+  add: (product: Product, size: string) => void;
+  remove: (id: string, size: string) => void;
+  changeQuantity: (id: string, size: string, quantity: number) => void;
 }
 
 export const useBagStore = create<BagState>()(
@@ -24,25 +25,25 @@ export const useBagStore = create<BagState>()(
       items: [],
       open: false,
       setOpen: (open) => set({ open }),
-      add: (product) =>
+      add: (product, size) =>
         set((state) => {
-          const existing = state.items.find((item) => item.product.id === product.id);
+          const existing = state.items.find((item) => item.product.id === product.id && item.size === size);
           return {
             items: existing
               ? state.items.map((item) =>
-                  item.product.id === product.id ? { ...item, quantity: item.quantity + 1 } : item,
+                  item.product.id === product.id && item.size === size ? { ...item, quantity: item.quantity + 1 } : item,
                 )
-              : [...state.items, { product, quantity: 1 }],
+              : [...state.items, { product, quantity: 1, size }],
           };
         }),
-      remove: (id) => set((state) => ({ items: state.items.filter((item) => item.product.id !== id) })),
-      changeQuantity: (id, quantity) =>
+      remove: (id, size) => set((state) => ({ items: state.items.filter((item) => !(item.product.id === id && item.size === size)) })),
+      changeQuantity: (id, size, quantity) =>
         set((state) => ({
           items:
             quantity <= 0
-              ? state.items.filter((item) => item.product.id !== id)
+              ? state.items.filter((item) => !(item.product.id === id && item.size === size))
               : state.items.map((item) =>
-                  item.product.id === id ? { ...item, quantity } : item,
+                  item.product.id === id && item.size === size ? { ...item, quantity } : item,
                 ),
         })),
     }),

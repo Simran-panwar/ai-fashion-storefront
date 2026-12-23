@@ -23,11 +23,18 @@ export function ProductCard({
   onCompleteLook?: (product: Product) => void;
   saved?: boolean;
   onToggleSaved?: (id: string) => void;
-  onAddToCart?: (product: Product) => void;
+  onAddToCart?: (product: Product, size: string) => void;
 }) {
   const [showReason, setShowReason] = useState(false);
   const [hoverReady, setHoverReady] = useState(false);
   const [hoverFailed, setHoverFailed] = useState(false);
+  const [selectedSize, setSelectedSize] = useState("");
+  const sizes =
+    product.category === "footwear"
+      ? ["UK 6", "UK 7", "UK 8", "UK 9"]
+      : product.category === "accessories"
+        ? ["One Size"]
+        : ["XS", "S", "M", "L", "XL"];
   return (
     <article className="group">
       <div className="relative aspect-[3/4] overflow-hidden bg-stone-100">
@@ -88,13 +95,34 @@ export function ProductCard({
         ))}
       </div>
       {onCompleteLook && (
-        <div className="mt-4 flex items-center gap-4">
-          <button type="button" onClick={() => onCompleteLook(product)} className="text-xs uppercase tracking-[0.16em] underline underline-offset-4">
-            Complete the Look
-          </button>
-          <button type="button" onClick={() => onAddToCart?.(product)} className="rounded-full bg-stone-950 px-4 py-2 text-xs text-white">
-            Add to bag
-          </button>
+        <div className="mt-4">
+          <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-stone-500">Select size</p>
+          <div className="flex flex-wrap gap-2">
+            {sizes.map((size) => (
+              <button
+                key={size}
+                type="button"
+                aria-pressed={selectedSize === size}
+                onClick={() => setSelectedSize(size)}
+                className={`grid min-w-9 h-9 place-items-center rounded-full border px-2 text-xs ${selectedSize === size ? "border-stone-950 bg-stone-950 text-white" : "border-stone-300"}`}
+              >
+                {size}
+              </button>
+            ))}
+          </div>
+          <div className="mt-3 flex items-center gap-4">
+            <button type="button" onClick={() => onCompleteLook(product)} className="text-xs uppercase tracking-[0.16em] underline underline-offset-4">
+              Complete the Look
+            </button>
+            <button
+              type="button"
+              onClick={() => selectedSize && onAddToCart?.(product, selectedSize)}
+              disabled={!selectedSize}
+              className="rounded-full bg-stone-950 px-4 py-2 text-xs text-white disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              {selectedSize ? "Add to bag" : "Choose size"}
+            </button>
+          </div>
         </div>
       )}
     </article>

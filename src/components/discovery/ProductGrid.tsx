@@ -63,9 +63,9 @@ export function ProductGrid({
             onCompleteLook={setSelected}
             saved={ids.includes(product.id)}
             onToggleSaved={toggle}
-            onAddToCart={(item) => {
-              addToBag(item);
-              setToast({ message: `${item.title} added to bag`, undo: () => {} });
+            onAddToCart={(item, size) => {
+              addToBag(item, size);
+              setToast({ message: `${item.title} (${size}) added to bag`, undo: () => {} });
             }}
           />
         ))}
