@@ -34,7 +34,11 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
           {collectionProducts.length > 0 ? (
             <ProductGrid initialItems={collectionProducts} staticOnly />
           ) : (
-            <p className="text-sm text-stone-500">No products are available in this collection.</p>
+            <div className="grid min-h-72 place-items-center border border-dashed border-stone-300 bg-stone-50">
+              <p className="text-sm text-stone-500">
+                {normalizedSlug === "denim" ? "Denim collection is being curated." : "No products are available in this collection."}
+              </p>
+            </div>
           )}
         </div>
       </main>

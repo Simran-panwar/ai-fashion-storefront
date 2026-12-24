@@ -462,63 +462,6 @@
     }
   },
   {
-    "id": "JNS-009",
-    "sku": "JNS-009",
-    "title": "Vintage Wash Wide-Leg Jeans",
-    "description": "Wide-leg denim with a relaxed fit and vintage-inspired wash.",
-    "brand": "VELA",
-    "price": 1999,
-    "currency": "INR",
-    "category": "bottoms",
-    "images": {
-      "primary": "https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=1600&q=85",
-      "hover": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1600&q=85",
-      "blurDataURL": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16'%3E%3Crect width='100%25' height='100%25' fill='%23e7e5e4'/%3E%3C/svg%3E"
-    },
-    "frontImage": "https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=1600&q=85",
-    "leftImage": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1600&q=85",
-    "rightImage": "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=1600&q=85",
-    "collectionUrl": "/collections/jeans",
-    "colors": [
-      "#6B7280",
-      "#222222"
-    ],
-    "colorOptions": [
-      {
-        "name": "Vintage Blue",
-        "hex": "#6B7280",
-        "imageUrl": "https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=1600&q=85"
-      },
-      {
-        "name": "Washed Black",
-        "hex": "#222222",
-        "imageUrl": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1600&q=85"
-      }
-    ],
-    "sizes": [
-      "26",
-      "28",
-      "30",
-      "32",
-      "34"
-    ],
-    "tags": [
-      "jeans",
-      "everyday"
-    ],
-    "aiSignals": {
-      "vibeSummary": "Wide-leg denim with a relaxed fit and vintage-inspired wash.",
-      "occasion": [
-        "Everyday"
-      ],
-      "season": [
-        "All Season"
-      ],
-      "fitType": "Relaxed",
-      "complementaryIds": []
-    }
-  },
-  {
     "id": "CRD-010",
     "sku": "CRD-010",
     "title": "Soft Button-Front Knit Cardigan",
