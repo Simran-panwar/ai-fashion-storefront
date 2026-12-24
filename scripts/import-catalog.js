@@ -56,10 +56,11 @@ const catalog = lines.map((line) => {
   const row = Object.fromEntries(headers.map((header, index) => [header, values[index] ?? ""]));
   const variants = JSON.parse(row.variantColours);
   const sizes = JSON.parse(row.sizes);
-  const hexVariants = variants.map((variant) => ({
+  const viewImages = [row.frontImage, row.leftImage, row.rightImage].filter(Boolean);
+  const hexVariants = variants.map((variant, index) => ({
     name: variant.colour,
     hex: hexMap[variant.colour.toLowerCase()] ?? "#777777",
-    imageUrl: variant.imageUrl,
+    imageUrl: viewImages[index] ?? viewImages[index % viewImages.length] ?? row.primaryImage,
   }));
 
   return {
@@ -73,9 +74,13 @@ const catalog = lines.map((line) => {
     category: categoryMap[row.category] ?? "tops",
     images: {
       primary: row.primaryImage,
-      hover: variants[1]?.imageUrl ?? row.primaryImage,
+      hover: row.leftImage || variants[1]?.imageUrl || row.primaryImage,
       blurDataURL: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16'%3E%3Crect width='100%25' height='100%25' fill='%23e7e5e4'/%3E%3C/svg%3E",
     },
+    frontImage: row.frontImage,
+    leftImage: row.leftImage,
+    rightImage: row.rightImage,
+    collectionUrl: row.collectionUrl,
     colors: hexVariants.map((variant) => variant.hex),
     colorOptions: hexVariants,
     sizes,

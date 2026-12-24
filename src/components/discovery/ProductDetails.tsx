@@ -37,7 +37,13 @@ export function ProductDetails({ product }: { product: Product }) {
   }
 
   const selectedOption = product.colorOptions?.find((option) => option.hex === selectedColor);
-  const galleryImages = [activeImage, ...(selectedOption ? [selectedOption.imageUrl] : [product.images.primary, product.images.hover])]
+  const galleryImages = [
+    activeImage,
+    product.frontImage,
+    product.leftImage,
+    product.rightImage,
+    selectedOption?.imageUrl,
+  ].filter((url): url is string => Boolean(url))
     .filter((url, index, urls) => urls.indexOf(url) === index)
     .slice(0, 4);
 

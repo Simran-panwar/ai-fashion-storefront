@@ -9,10 +9,14 @@
     "currency": "INR",
     "category": "tops",
     "images": {
-      "primary": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=1200&auto=format&fit=crop",
-      "hover": "https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=1200&auto=format&fit=crop",
+      "primary": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1600&q=85",
+      "hover": "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=1600&q=85",
       "blurDataURL": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16'%3E%3Crect width='100%25' height='100%25' fill='%23e7e5e4'/%3E%3C/svg%3E"
     },
+    "frontImage": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1600&q=85",
+    "leftImage": "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=1600&q=85",
+    "rightImage": "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=1600&q=85",
+    "collectionUrl": "/collections/t-shirts",
     "colors": [
       "#FFFFFF",
       "#111111",
@@ -22,17 +26,17 @@
       {
         "name": "White",
         "hex": "#FFFFFF",
-        "imageUrl": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1600&q=85"
       },
       {
         "name": "Black",
         "hex": "#111111",
-        "imageUrl": "https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=1600&q=85"
       },
       {
         "name": "Sage Green",
         "hex": "#9AA58D",
-        "imageUrl": "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=1600&q=85"
       }
     ],
     "sizes": [
@@ -68,10 +72,14 @@
     "currency": "INR",
     "category": "dresses",
     "images": {
-      "primary": "https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=1200&auto=format&fit=crop",
-      "hover": "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=1200&auto=format&fit=crop",
+      "primary": "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1600&q=85",
+      "hover": "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=1600&q=85",
       "blurDataURL": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16'%3E%3Crect width='100%25' height='100%25' fill='%23e7e5e4'/%3E%3C/svg%3E"
     },
+    "frontImage": "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1600&q=85",
+    "leftImage": "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=1600&q=85",
+    "rightImage": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1600&q=85",
+    "collectionUrl": "/collections/dresses",
     "colors": [
       "#D8A7B1",
       "#A8C7D8"
@@ -80,12 +88,12 @@
       {
         "name": "Floral Pink",
         "hex": "#D8A7B1",
-        "imageUrl": "https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1600&q=85"
       },
       {
         "name": "Sky Blue",
         "hex": "#A8C7D8",
-        "imageUrl": "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=1600&q=85"
       }
     ],
     "sizes": [
@@ -120,10 +128,14 @@
     "currency": "INR",
     "category": "outerwear",
     "images": {
-      "primary": "https://images.unsplash.com/photo-1543076447-215ad9ba6923?w=1200&auto=format&fit=crop",
-      "hover": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=1200&auto=format&fit=crop",
+      "primary": "https://images.unsplash.com/photo-1543076447-215ad9ba6923?auto=format&fit=crop&w=1600&q=85",
+      "hover": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1600&q=85",
       "blurDataURL": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16'%3E%3Crect width='100%25' height='100%25' fill='%23e7e5e4'/%3E%3C/svg%3E"
     },
+    "frontImage": "https://images.unsplash.com/photo-1543076447-215ad9ba6923?auto=format&fit=crop&w=1600&q=85",
+    "leftImage": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1600&q=85",
+    "rightImage": "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1600&q=85",
+    "collectionUrl": "/collections/jackets",
     "colors": [
       "#A8C7D8",
       "#283593"
@@ -132,12 +144,12 @@
       {
         "name": "Light Blue",
         "hex": "#A8C7D8",
-        "imageUrl": "https://images.unsplash.com/photo-1543076447-215ad9ba6923?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1543076447-215ad9ba6923?auto=format&fit=crop&w=1600&q=85"
       },
       {
         "name": "Dark Indigo",
         "hex": "#283593",
-        "imageUrl": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1600&q=85"
       }
     ],
     "sizes": [
@@ -172,10 +184,14 @@
     "currency": "INR",
     "category": "bottoms",
     "images": {
-      "primary": "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=1200&auto=format&fit=crop",
-      "hover": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=1200&auto=format&fit=crop",
+      "primary": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=1600&q=85",
+      "hover": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=1600&q=85",
       "blurDataURL": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16'%3E%3Crect width='100%25' height='100%25' fill='%23e7e5e4'/%3E%3C/svg%3E"
     },
+    "frontImage": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=1600&q=85",
+    "leftImage": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=1600&q=85",
+    "rightImage": "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=1600&q=85",
+    "collectionUrl": "/collections/trousers",
     "colors": [
       "#C8B79A",
       "#111111"
@@ -184,12 +200,12 @@
       {
         "name": "Beige",
         "hex": "#C8B79A",
-        "imageUrl": "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=1600&q=85"
       },
       {
         "name": "Black",
         "hex": "#111111",
-        "imageUrl": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=1600&q=85"
       }
     ],
     "sizes": [
@@ -225,10 +241,14 @@
     "currency": "INR",
     "category": "tops",
     "images": {
-      "primary": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=1200&auto=format&fit=crop",
-      "hover": "https://images.unsplash.com/photo-1578681994506-b8f463449011?w=1200&auto=format&fit=crop",
+      "primary": "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=1600&q=85",
+      "hover": "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=1600&q=85",
       "blurDataURL": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16'%3E%3Crect width='100%25' height='100%25' fill='%23e7e5e4'/%3E%3C/svg%3E"
     },
+    "frontImage": "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=1600&q=85",
+    "leftImage": "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=1600&q=85",
+    "rightImage": "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=1600&q=85",
+    "collectionUrl": "/collections/hoodies",
     "colors": [
       "#374151",
       "#F3EFE7"
@@ -237,12 +257,12 @@
       {
         "name": "Charcoal",
         "hex": "#374151",
-        "imageUrl": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=1600&q=85"
       },
       {
         "name": "Cream",
         "hex": "#F3EFE7",
-        "imageUrl": "https://images.unsplash.com/photo-1578681994506-b8f463449011?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=1600&q=85"
       }
     ],
     "sizes": [
@@ -277,10 +297,14 @@
     "currency": "INR",
     "category": "tops",
     "images": {
-      "primary": "https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=1200&auto=format&fit=crop",
-      "hover": "https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=1200&auto=format&fit=crop",
+      "primary": "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=1600&q=85",
+      "hover": "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=1600&q=85",
       "blurDataURL": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16'%3E%3Crect width='100%25' height='100%25' fill='%23e7e5e4'/%3E%3C/svg%3E"
     },
+    "frontImage": "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=1600&q=85",
+    "leftImage": "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=1600&q=85",
+    "rightImage": "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=1600&q=85",
+    "collectionUrl": "/collections/tops",
     "colors": [
       "#EEEAE1",
       "#111111",
@@ -290,17 +314,17 @@
       {
         "name": "Ivory",
         "hex": "#EEEAE1",
-        "imageUrl": "https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=1600&q=85"
       },
       {
         "name": "Black",
         "hex": "#111111",
-        "imageUrl": "https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=1600&q=85"
       },
       {
         "name": "Dusty Rose",
         "hex": "#C99AA5",
-        "imageUrl": "https://images.unsplash.com/photo-1566206091558-7f218b696731?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=1600&q=85"
       }
     ],
     "sizes": [
@@ -335,10 +359,14 @@
     "currency": "INR",
     "category": "tops",
     "images": {
-      "primary": "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?w=1200&auto=format&fit=crop",
-      "hover": "https://images.unsplash.com/photo-1603252109303-2751441dd157?w=1200&auto=format&fit=crop",
+      "primary": "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=1600&q=85",
+      "hover": "https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=1600&q=85",
       "blurDataURL": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16'%3E%3Crect width='100%25' height='100%25' fill='%23e7e5e4'/%3E%3C/svg%3E"
     },
+    "frontImage": "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=1600&q=85",
+    "leftImage": "https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=1600&q=85",
+    "rightImage": "https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=1600&q=85",
+    "collectionUrl": "/collections/shirts",
     "colors": [
       "#FFFFFF",
       "#6B7455"
@@ -347,12 +375,12 @@
       {
         "name": "White",
         "hex": "#FFFFFF",
-        "imageUrl": "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=1600&q=85"
       },
       {
         "name": "Olive",
         "hex": "#6B7455",
-        "imageUrl": "https://images.unsplash.com/photo-1603252109303-2751441dd157?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=1600&q=85"
       }
     ],
     "sizes": [
@@ -387,10 +415,14 @@
     "currency": "INR",
     "category": "bottoms",
     "images": {
-      "primary": "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=1200&auto=format&fit=crop",
-      "hover": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=1200&auto=format&fit=crop",
+      "primary": "https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?auto=format&fit=crop&w=1600&q=85",
+      "hover": "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1600&q=85",
       "blurDataURL": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16'%3E%3Crect width='100%25' height='100%25' fill='%23e7e5e4'/%3E%3C/svg%3E"
     },
+    "frontImage": "https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?auto=format&fit=crop&w=1600&q=85",
+    "leftImage": "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1600&q=85",
+    "rightImage": "https://images.unsplash.com/photo-1566206091558-7f218b696731?auto=format&fit=crop&w=1600&q=85",
+    "collectionUrl": "/collections/skirts",
     "colors": [
       "#111111",
       "#B9AF9F"
@@ -399,12 +431,12 @@
       {
         "name": "Black",
         "hex": "#111111",
-        "imageUrl": "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?auto=format&fit=crop&w=1600&q=85"
       },
       {
         "name": "Stone",
         "hex": "#B9AF9F",
-        "imageUrl": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1600&q=85"
       }
     ],
     "sizes": [
@@ -439,10 +471,14 @@
     "currency": "INR",
     "category": "bottoms",
     "images": {
-      "primary": "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=1200&auto=format&fit=crop",
-      "hover": "https://images.unsplash.com/photo-1542272604-787c3835535d?w=1200&auto=format&fit=crop",
+      "primary": "https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=1600&q=85",
+      "hover": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1600&q=85",
       "blurDataURL": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16'%3E%3Crect width='100%25' height='100%25' fill='%23e7e5e4'/%3E%3C/svg%3E"
     },
+    "frontImage": "https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=1600&q=85",
+    "leftImage": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1600&q=85",
+    "rightImage": "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=1600&q=85",
+    "collectionUrl": "/collections/jeans",
     "colors": [
       "#6B7280",
       "#222222"
@@ -451,12 +487,12 @@
       {
         "name": "Vintage Blue",
         "hex": "#6B7280",
-        "imageUrl": "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=1600&q=85"
       },
       {
         "name": "Washed Black",
         "hex": "#222222",
-        "imageUrl": "https://images.unsplash.com/photo-1542272604-787c3835535d?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1600&q=85"
       }
     ],
     "sizes": [
@@ -492,10 +528,14 @@
     "currency": "INR",
     "category": "tops",
     "images": {
-      "primary": "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=1200&auto=format&fit=crop",
-      "hover": "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=1200&auto=format&fit=crop",
+      "primary": "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=1600&q=85",
+      "hover": "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1600&q=85",
       "blurDataURL": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16'%3E%3Crect width='100%25' height='100%25' fill='%23e7e5e4'/%3E%3C/svg%3E"
     },
+    "frontImage": "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=1600&q=85",
+    "leftImage": "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1600&q=85",
+    "rightImage": "https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=1600&q=85",
+    "collectionUrl": "/collections/knitwear",
     "colors": [
       "#D9CDB7",
       "#753047"
@@ -504,12 +544,12 @@
       {
         "name": "Oatmeal",
         "hex": "#D9CDB7",
-        "imageUrl": "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=1600&q=85"
       },
       {
         "name": "Burgundy",
         "hex": "#753047",
-        "imageUrl": "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1600&q=85"
       }
     ],
     "sizes": [
@@ -545,10 +585,14 @@
     "currency": "INR",
     "category": "outerwear",
     "images": {
-      "primary": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=1200&auto=format&fit=crop",
-      "hover": "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=1200&auto=format&fit=crop",
+      "primary": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1600&q=85",
+      "hover": "https://images.unsplash.com/photo-1564584217132-2271feaeb3c5?auto=format&fit=crop&w=1600&q=85",
       "blurDataURL": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16'%3E%3Crect width='100%25' height='100%25' fill='%23e7e5e4'/%3E%3C/svg%3E"
     },
+    "frontImage": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1600&q=85",
+    "leftImage": "https://images.unsplash.com/photo-1564584217132-2271feaeb3c5?auto=format&fit=crop&w=1600&q=85",
+    "rightImage": "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=1600&q=85",
+    "collectionUrl": "/collections/blazers",
     "colors": [
       "#111111",
       "#C19A6B"
@@ -557,12 +601,12 @@
       {
         "name": "Black",
         "hex": "#111111",
-        "imageUrl": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1600&q=85"
       },
       {
         "name": "Camel",
         "hex": "#C19A6B",
-        "imageUrl": "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1564584217132-2271feaeb3c5?auto=format&fit=crop&w=1600&q=85"
       }
     ],
     "sizes": [
@@ -597,10 +641,14 @@
     "currency": "INR",
     "category": "tops",
     "images": {
-      "primary": "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=1200&auto=format&fit=crop",
-      "hover": "https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=1200&auto=format&fit=crop",
+      "primary": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=1600&q=85",
+      "hover": "https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?auto=format&fit=crop&w=1600&q=85",
       "blurDataURL": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16'%3E%3Crect width='100%25' height='100%25' fill='%23e7e5e4'/%3E%3C/svg%3E"
     },
+    "frontImage": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=1600&q=85",
+    "leftImage": "https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?auto=format&fit=crop&w=1600&q=85",
+    "rightImage": "https://images.unsplash.com/photo-1604176354204-9268737828e4?auto=format&fit=crop&w=1600&q=85",
+    "collectionUrl": "/collections/tops",
     "colors": [
       "#1F2937",
       "#111111"
@@ -609,12 +657,12 @@
       {
         "name": "Navy Stripe",
         "hex": "#1F2937",
-        "imageUrl": "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=1600&q=85"
       },
       {
         "name": "Black Stripe",
         "hex": "#111111",
-        "imageUrl": "https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?auto=format&fit=crop&w=1600&q=85"
       }
     ],
     "sizes": [
@@ -649,10 +697,14 @@
     "currency": "INR",
     "category": "dresses",
     "images": {
-      "primary": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1200&auto=format&fit=crop",
-      "hover": "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200&auto=format&fit=crop",
+      "primary": "https://images.unsplash.com/photo-1618354691229-88d47f285158?auto=format&fit=crop&w=1600&q=85",
+      "hover": "https://images.unsplash.com/photo-1627225924765-552d49cf47ad?auto=format&fit=crop&w=1600&q=85",
       "blurDataURL": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16'%3E%3Crect width='100%25' height='100%25' fill='%23e7e5e4'/%3E%3C/svg%3E"
     },
+    "frontImage": "https://images.unsplash.com/photo-1618354691229-88d47f285158?auto=format&fit=crop&w=1600&q=85",
+    "leftImage": "https://images.unsplash.com/photo-1627225924765-552d49cf47ad?auto=format&fit=crop&w=1600&q=85",
+    "rightImage": "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=1600&q=85",
+    "collectionUrl": "/collections/jumpsuits",
     "colors": [
       "#111111",
       "#B86645"
@@ -661,12 +713,12 @@
       {
         "name": "Black",
         "hex": "#111111",
-        "imageUrl": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1618354691229-88d47f285158?auto=format&fit=crop&w=1600&q=85"
       },
       {
         "name": "Terracotta",
         "hex": "#B86645",
-        "imageUrl": "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1627225924765-552d49cf47ad?auto=format&fit=crop&w=1600&q=85"
       }
     ],
     "sizes": [
@@ -701,10 +753,14 @@
     "currency": "INR",
     "category": "outerwear",
     "images": {
-      "primary": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=1200&auto=format&fit=crop",
-      "hover": "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=1200&auto=format&fit=crop",
+      "primary": "https://images.unsplash.com/photo-1618354691438-25bc04584c23?auto=format&fit=crop&w=1600&q=85",
+      "hover": "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=1600&q=85",
       "blurDataURL": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16'%3E%3Crect width='100%25' height='100%25' fill='%23e7e5e4'/%3E%3C/svg%3E"
     },
+    "frontImage": "https://images.unsplash.com/photo-1618354691438-25bc04584c23?auto=format&fit=crop&w=1600&q=85",
+    "leftImage": "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=1600&q=85",
+    "rightImage": "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1600&q=85",
+    "collectionUrl": "/collections/coats",
     "colors": [
       "#C8B79A",
       "#1F2937"
@@ -713,12 +769,12 @@
       {
         "name": "Beige",
         "hex": "#C8B79A",
-        "imageUrl": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1618354691438-25bc04584c23?auto=format&fit=crop&w=1600&q=85"
       },
       {
         "name": "Navy",
         "hex": "#1F2937",
-        "imageUrl": "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=1600&q=85"
       }
     ],
     "sizes": [
@@ -753,10 +809,14 @@
     "currency": "INR",
     "category": "tops",
     "images": {
-      "primary": "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=1200&auto=format&fit=crop",
-      "hover": "https://images.unsplash.com/photo-1566206091558-7f218b696731?w=1200&auto=format&fit=crop",
+      "primary": "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=1600&q=85",
+      "hover": "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1600&q=85",
       "blurDataURL": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16'%3E%3Crect width='100%25' height='100%25' fill='%23e7e5e4'/%3E%3C/svg%3E"
     },
+    "frontImage": "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=1600&q=85",
+    "leftImage": "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1600&q=85",
+    "rightImage": "https://images.unsplash.com/photo-1566206091558-7f218b696731?auto=format&fit=crop&w=1600&q=85",
+    "collectionUrl": "/collections/co-ord-sets",
     "colors": [
       "#9AA58D",
       "#B8A9C9"
@@ -765,12 +825,12 @@
       {
         "name": "Sage",
         "hex": "#9AA58D",
-        "imageUrl": "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=1600&q=85"
       },
       {
         "name": "Lavender",
         "hex": "#B8A9C9",
-        "imageUrl": "https://images.unsplash.com/photo-1566206091558-7f218b696731?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1600&q=85"
       }
     ],
     "sizes": [

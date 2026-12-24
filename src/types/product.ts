@@ -40,6 +40,10 @@ export interface Product {
   currency: "INR";
   category: ProductCategory;
   images: ProductImages;
+  frontImage?: string;
+  leftImage?: string;
+  rightImage?: string;
+  collectionUrl?: string;
   colors: string[];
   colorOptions?: ColorOption[];
   sizes?: string[];
