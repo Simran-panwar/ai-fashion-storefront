@@ -1,9 +1,18 @@
 "use client";
 
 import { useInfiniteQuery } from "@tanstack/react-query";
-export function useInfiniteProducts(query = "", category = "", maxPrice?: number | null) {
+import type { Product } from "@/types/product";
+
+export function useInfiniteProducts(
+  initialItems: Product[] = [],
+  query = "",
+  category = "",
+  maxPrice?: number | null,
+  staticOnly = false,
+) {
   return useInfiniteQuery({
-    queryKey: ["products", query, category, maxPrice ?? ""] as const,
+    queryKey: ["products", query, category, maxPrice ?? "", staticOnly ? "static" : "api"] as const,
+    enabled: !staticOnly,
     queryFn: async ({ pageParam }) => {
       if (query) {
         const response = await fetch(`/api/vibe-search?q=${encodeURIComponent(query)}`);
@@ -21,5 +30,8 @@ export function useInfiniteProducts(query = "", category = "", maxPrice?: number
     },
     initialPageParam: 0,
     getNextPageParam: (lastPage) => lastPage.nextCursor ?? undefined,
+    initialData: staticOnly
+      ? { pages: [{ items: initialItems, nextCursor: null }], pageParams: [0] }
+      : undefined,
   });
 }

@@ -14,11 +14,13 @@ export function ProductGrid({
   query = "",
   category = "",
   maxPrice,
+  staticOnly = false,
 }: {
   initialItems: Product[];
   query?: string;
   category?: string;
   maxPrice?: number | null;
+  staticOnly?: boolean;
 }) {
   const sentinelRef = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState<Product | null>(null);
@@ -26,7 +28,13 @@ export function ProductGrid({
   const { ids, toggle } = useWishlist((message, undo) => {
     setToast({ message, undo });
   });
-  const { data, fetchNextPage, hasNextPage, isFetchingNextPage } = useInfiniteProducts(query, category, maxPrice);
+  const { data, fetchNextPage, hasNextPage, isFetchingNextPage } = useInfiniteProducts(
+    initialItems,
+    query,
+    category,
+    maxPrice,
+    staticOnly,
+  );
 
   useEffect(() => {
     const sentinel = sentinelRef.current;
