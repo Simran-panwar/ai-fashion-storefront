@@ -172,7 +172,7 @@
     "currency": "INR",
     "category": "bottoms",
     "images": {
-      "primary": "https://images.unsplash.com/photo-1503642598-7b0d6b5f4b8a?w=1200&auto=format&fit=crop",
+      "primary": "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=1200&auto=format&fit=crop",
       "hover": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=1200&auto=format&fit=crop",
       "blurDataURL": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16'%3E%3Crect width='100%25' height='100%25' fill='%23e7e5e4'/%3E%3C/svg%3E"
     },
@@ -184,7 +184,7 @@
       {
         "name": "Beige",
         "hex": "#C8B79A",
-        "imageUrl": "https://images.unsplash.com/photo-1503642598-7b0d6b5f4b8a?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=1200&auto=format&fit=crop"
       },
       {
         "name": "Black",
@@ -278,7 +278,7 @@
     "category": "tops",
     "images": {
       "primary": "https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=1200&auto=format&fit=crop",
-      "hover": "https://images.unsplash.com/photo-1564257577054-7d5b3b2f1b1d?w=1200&auto=format&fit=crop",
+      "hover": "https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=1200&auto=format&fit=crop",
       "blurDataURL": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16'%3E%3Crect width='100%25' height='100%25' fill='%23e7e5e4'/%3E%3C/svg%3E"
     },
     "colors": [
@@ -295,7 +295,7 @@
       {
         "name": "Black",
         "hex": "#111111",
-        "imageUrl": "https://images.unsplash.com/photo-1564257577054-7d5b3b2f1b1d?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=1200&auto=format&fit=crop"
       },
       {
         "name": "Dusty Rose",
@@ -701,7 +701,7 @@
     "currency": "INR",
     "category": "outerwear",
     "images": {
-      "primary": "https://images.unsplash.com/photo-1548624149-f1a7f9c8b3f4?w=1200&auto=format&fit=crop",
+      "primary": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=1200&auto=format&fit=crop",
       "hover": "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=1200&auto=format&fit=crop",
       "blurDataURL": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16'%3E%3Crect width='100%25' height='100%25' fill='%23e7e5e4'/%3E%3C/svg%3E"
     },
@@ -713,7 +713,7 @@
       {
         "name": "Beige",
         "hex": "#C8B79A",
-        "imageUrl": "https://images.unsplash.com/photo-1548624149-f1a7f9c8b3f4?w=1200&auto=format&fit=crop"
+        "imageUrl": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=1200&auto=format&fit=crop"
       },
       {
         "name": "Navy",
