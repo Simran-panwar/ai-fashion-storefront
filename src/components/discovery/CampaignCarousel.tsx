@@ -9,25 +9,25 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const slides = [
   {
-    image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b",
+    image: "https://images.unsplash.com/photo-1496747611176-843222e1e57c",
     eyebrow: "New season",
     title: "The occasion edit",
     link: "/?cat=dresses",
-    alt: "Woman wearing an occasion dress",
+    alt: "Woman in an elegant dress",
   },
   {
-    image: "https://images.unsplash.com/photo-1523398002811-999ca8dec234",
+    image: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf",
     eyebrow: "Everyday staples",
     title: "Modern workwear",
     link: "/?cat=outerwear",
-    alt: "Man styling a modern shirt",
+    alt: "Man wearing a modern shirt",
   },
   {
     image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2",
     eyebrow: "New arrivals",
     title: "Footwear favourites",
     link: "/?cat=footwear",
-    alt: "Fashion footwear on a neutral background",
+    alt: "Pair of fashion shoes",
   },
 ];
 
