@@ -23,8 +23,9 @@ export function ProductDetails({ product }: { product: Product }) {
   const saved = ids.includes(product.id);
   const addToBag = useBagStore((state) => state.add);
 
-  const sizes =
-    product.category === "footwear"
+  const sizes = product.sizes?.length
+    ? product.sizes
+    : product.category === "footwear"
       ? ["UK 6", "UK 7", "UK 8", "UK 9"]
       : product.category === "accessories"
         ? ["One Size"]
@@ -35,11 +36,10 @@ export function ProductDetails({ product }: { product: Product }) {
     addToBag(product, selectedSize);
   }
 
-  const variantImages =
-    (selectedColor && product.colorVariants?.[selectedColor]?.length
-      ? product.colorVariants[selectedColor]
-      : [product.images.primary, product.images.hover]);
-  const galleryImages = [activeImage, ...variantImages].filter((url, index, urls) => urls.indexOf(url) === index).slice(0, 4);
+  const selectedOption = product.colorOptions?.find((option) => option.hex === selectedColor);
+  const galleryImages = [activeImage, ...(selectedOption ? [selectedOption.imageUrl] : [product.images.primary, product.images.hover])]
+    .filter((url, index, urls) => urls.indexOf(url) === index)
+    .slice(0, 4);
 
   return (
     <>
@@ -58,7 +58,7 @@ export function ProductDetails({ product }: { product: Product }) {
         <section className="lg:sticky lg:top-8 lg:self-start">
           <p className="text-sm font-semibold uppercase tracking-[0.12em] text-stone-500">{product.brand}</p>
           <h1 className="mt-2 text-2xl font-medium">{product.title}</h1>
-          <p className="mt-1 text-sm text-stone-500">{product.aiSignals.vibeSummary}</p>
+          <p className="mt-1 text-sm text-stone-500">{product.description ?? product.aiSignals.vibeSummary}</p>
           <p className="mt-5 text-xl font-semibold">
             ₹{product.price.toLocaleString("en-IN")}{" "}
             <span className="ml-2 text-sm font-normal text-stone-400 line-through">₹{Math.round(product.price * 1.25).toLocaleString("en-IN")}</span>{" "}
@@ -69,20 +69,22 @@ export function ProductDetails({ product }: { product: Product }) {
           <div className="mt-8">
             <p className="text-xs font-semibold uppercase tracking-[0.16em]">More colour</p>
             <div className="mt-3 flex gap-3">
-              {product.colors.map((color) => (
+              {(product.colorOptions?.length
+                ? product.colorOptions
+                : product.colors.map((hex) => ({ name: hex, hex, imageUrl: product.images.primary }))
+              ).map((option) => (
                 <button
                   type="button"
-                  key={color}
-                  aria-label={`Select colour ${color}`}
-                  aria-pressed={selectedColor === color}
+                  key={option.hex}
+                  aria-label={`Select colour ${option.name}`}
+                  aria-pressed={selectedColor === option.hex}
                   onClick={() => {
-                    setSelectedColor(color);
-                    const variants = product.colorVariants?.[color];
-                    setActiveImage(variants?.[0] ?? product.images.primary);
+                    setSelectedColor(option.hex);
+                    setActiveImage(option.imageUrl);
                   }}
-                  className={`grid size-12 place-items-center rounded-full border-2 bg-white ${selectedColor === color ? "border-stone-950" : "border-stone-200"}`}
+                  className={`grid size-12 place-items-center rounded-full border-2 bg-white ${selectedColor === option.hex ? "border-stone-950" : "border-stone-200"}`}
                 >
-                  <span className="size-9 rounded-full border" style={{ backgroundColor: color }} />
+                  <span className="size-9 rounded-full border" style={{ backgroundColor: option.hex }} />
                 </button>
               ))}
             </div>

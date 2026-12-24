@@ -14,6 +14,12 @@ export interface ProductImages {
   blurDataURL: string;
 }
 
+export interface ColorOption {
+  name: string;
+  hex: string;
+  imageUrl: string;
+}
+
 export type ColorVariantImages = Record<string, string[]>;
 
 export interface AiSignals {
@@ -26,13 +32,17 @@ export interface AiSignals {
 
 export interface Product {
   id: string;
+  sku?: string;
   title: string;
+  description?: string;
   brand: string;
   price: number;
   currency: "INR";
   category: ProductCategory;
   images: ProductImages;
   colors: string[];
+  colorOptions?: ColorOption[];
+  sizes?: string[];
   colorVariants?: ColorVariantImages;
   tags: string[];
   aiSignals: AiSignals;
