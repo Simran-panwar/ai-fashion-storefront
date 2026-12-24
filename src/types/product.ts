@@ -14,6 +14,8 @@ export interface ProductImages {
   blurDataURL: string;
 }
 
+export type ColorVariantImages = Record<string, string[]>;
+
 export interface AiSignals {
   vibeSummary: string;
   occasion: string[];
@@ -31,6 +33,7 @@ export interface Product {
   category: ProductCategory;
   images: ProductImages;
   colors: string[];
+  colorVariants?: ColorVariantImages;
   tags: string[];
   aiSignals: AiSignals;
 }

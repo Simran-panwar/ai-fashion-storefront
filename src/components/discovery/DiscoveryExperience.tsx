@@ -9,6 +9,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { catalog } from "@/data/catalog";
 import { ProductGrid } from "./ProductGrid";
+import { CampaignCarousel } from "./CampaignCarousel";
 
 export function DiscoveryExperience({ initialItems }: { initialItems: Product[] }) {
   const [state] = useQueryStates({
@@ -26,17 +27,7 @@ export function DiscoveryExperience({ initialItems }: { initialItems: Product[] 
       <main className="mx-auto w-full max-w-[1440px] px-4 pb-20 md:px-8">
       {!isExploring && (
         <>
-          <section className="relative mt-5 overflow-hidden">
-            <div className="relative aspect-[16/7] min-h-72">
-              <Image src={featured[0].images.primary + "?auto=format&fit=crop&w=1600&q=85"} alt="New season fashion edit" fill unoptimized priority sizes="100vw" className="object-cover" />
-              <div className="absolute inset-0 bg-black/25" />
-              <div className="absolute inset-x-0 bottom-10 px-8 text-white md:px-14">
-                <p className="text-xs font-semibold uppercase tracking-[0.24em]">The new season edit</p>
-                <h1 className="mt-3 max-w-xl text-4xl font-medium md:text-6xl">Dress for the way you feel.</h1>
-                <Link href="/?cat=dresses" className="mt-6 inline-block rounded-sm bg-white px-5 py-3 text-xs font-bold uppercase text-stone-950">Shop the edit</Link>
-              </div>
-            </div>
-          </section>
+          <CampaignCarousel />
           <section className="pt-14">
             <h2 className="text-2xl font-medium">Featured collections</h2>
             <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">

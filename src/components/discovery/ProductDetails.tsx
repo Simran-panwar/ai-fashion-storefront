@@ -35,6 +35,12 @@ export function ProductDetails({ product }: { product: Product }) {
     addToBag(product, selectedSize);
   }
 
+  const variantImages =
+    (selectedColor && product.colorVariants?.[selectedColor]?.length
+      ? product.colorVariants[selectedColor]
+      : [product.images.primary, product.images.hover]);
+  const galleryImages = [activeImage, ...variantImages].filter((url, index, urls) => urls.indexOf(url) === index).slice(0, 4);
+
   return (
     <>
       <Header />
@@ -42,7 +48,7 @@ export function ProductDetails({ product }: { product: Product }) {
 
       <div className="grid gap-10 pt-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(360px,.65fr)]">
         <section className="grid grid-cols-2 gap-3">
-          {[activeImage, product.images.hover, product.images.primary].filter((url, index, urls) => urls.indexOf(url) === index).map((url) => (
+          {galleryImages.map((url) => (
             <button type="button" key={url} onClick={() => setActiveImage(url)} className="relative aspect-[3/4] overflow-hidden bg-stone-100">
               <Image src={sizedUrl(url)} alt={product.title} fill sizes="(max-width: 1024px) 50vw, 40vw" unoptimized className="object-cover" />
             </button>
@@ -71,7 +77,8 @@ export function ProductDetails({ product }: { product: Product }) {
                   aria-pressed={selectedColor === color}
                   onClick={() => {
                     setSelectedColor(color);
-                    setActiveImage(product.colors.indexOf(color) % 2 === 0 ? product.images.primary : product.images.hover);
+                    const variants = product.colorVariants?.[color];
+                    setActiveImage(variants?.[0] ?? product.images.primary);
                   }}
                   className={`grid size-12 place-items-center rounded-full border-2 bg-white ${selectedColor === color ? "border-stone-950" : "border-stone-200"}`}
                 >
